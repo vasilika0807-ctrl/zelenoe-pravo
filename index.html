@@ -21,11 +21,18 @@
         html { scroll-behavior: smooth; }
         body { background-color: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
 
+        /* --- Анимации --- */
         .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
         .fade-in.visible { opacity: 1; transform: translateY(0); }
 
+        /* --- Бегущая строка --- */
+        .ticker-wrapper { background-color: var(--primary-dark); color: white; padding: 10px 0; overflow: hidden; white-space: nowrap; position: relative; z-index: 1001; }
+        .ticker { display: inline-block; animation: ticker 20s linear infinite; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+        .ticker span { margin: 0 30px; }
+        @keyframes ticker { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
+
         /* --- Шапка --- */
-        header { position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.05); }
+        header { position: fixed; top: 30px; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.05); }
         .logo { font-size: 24px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 10px; }
         .logo span { color: var(--primary-light); }
         nav { display: flex; gap: 30px; }
@@ -33,7 +40,7 @@
         nav a:hover { color: var(--primary); }
 
         /* --- Главный экран --- */
-        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 60px; background: linear-gradient(135deg, #e8f5e9 0%, #f8fbf8 100%); }
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 150px 20px 60px; background: linear-gradient(135deg, #e8f5e9 0%, #f8fbf8 100%); }
         .hero h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.1; color: var(--primary); margin-bottom: 20px; letter-spacing: -1px; }
         .hero p { font-size: 1.3rem; color: var(--text-light); margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; }
         .btn-primary { display: inline-block; padding: 18px 45px; background-color: var(--primary); color: var(--white); text-decoration: none; border-radius: 50px; font-weight: 600; font-size: 1.1rem; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(27, 94, 32, 0.2); }
@@ -50,7 +57,7 @@
         .section-title { text-align: center; font-size: 2.5rem; font-weight: 800; margin-bottom: 20px; color: var(--primary); }
         .section-subtitle { text-align: center; color: var(--text-light); margin-bottom: 60px; font-size: 1.1rem; max-width: 700px; margin-left: auto; margin-right: auto; }
 
-        /* --- О проекте / Проблема --- */
+        /* --- О проекте --- */
         .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
         .about-card { background: var(--white); padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.03); border-top: 4px solid transparent; transition: 0.3s; }
         .about-card:hover { transform: translateY(-10px); border-top-color: var(--primary-light); }
@@ -64,7 +71,20 @@
         .useful-item h4 { font-size: 1.3rem; color: var(--primary); margin-bottom: 10px; }
         .useful-item p { color: var(--text-light); font-size: 0.95rem; }
 
-        /* --- Шаблоны (Одна карточка) --- */
+        /* --- Дорожная карта --- */
+        .roadmap-section { background: var(--white); }
+        .timeline { max-width: 800px; margin: 0 auto; position: relative; }
+        .timeline::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 4px; height: 100%; background: #e0e0e0; }
+        .timeline-item { width: 50%; padding: 20px 40px; position: relative; }
+        .timeline-item:nth-child(odd) { left: 0; text-align: right; }
+        .timeline-item:nth-child(even) { left: 50%; text-align: left; }
+        .timeline-item::after { content: ''; position: absolute; top: 30px; width: 20px; height: 20px; background: var(--primary); border-radius: 50%; border: 4px solid white; box-shadow: 0 0 0 4px #e0e0e0; }
+        .timeline-item:nth-child(odd)::after { right: -10px; }
+        .timeline-item:nth-child(even)::after { left: -10px; }
+        .timeline-date { font-weight: 800; color: var(--primary-light); margin-bottom: 5px; font-size: 1.1rem; }
+        .timeline-content { background: var(--bg); padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        /* --- Шаблоны --- */
         .templates-bg { background-color: #f1f8e9; }
         .cards-container { display: flex; justify-content: center; max-width: 1200px; margin: 0 auto; }
         .card { background: var(--white); padding: 50px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.05); width: 100%; max-width: 800px; text-align: center; border-top: 5px solid var(--primary); transition: 0.3s; }
@@ -90,6 +110,11 @@
         footer { text-align: center; padding: 60px 20px; background-color: var(--primary); color: rgba(255,255,255,0.7); }
         footer strong { color: white; font-size: 1.2rem; display: block; margin-bottom: 10px; }
 
+        /* --- Кнопка наверх --- */
+        .scroll-top { position: fixed; bottom: 30px; right: 30px; background: var(--primary); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 999; }
+        .scroll-top.active { opacity: 1; visibility: visible; }
+        .scroll-top:hover { background: #144818; transform: translateY(-3px); }
+
         /* --- Адаптивность --- */
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.5rem; }
@@ -97,15 +122,34 @@
             .contact-container { padding: 30px; }
             section { padding: 60px 5%; }
             .card { padding: 30px; }
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 50px; padding-right: 0; text-align: left !important; }
+            .timeline-item:nth-child(even) { left: 0; }
+            .timeline-item::after { left: 10px !important; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Бегущая строка -->
+    <div class="ticker-wrapper">
+        <div class="ticker">
+            <span>🌿 Правовое просвещение</span>
+            <span>⚖️ Защита экологических прав</span>
+            <span>📄 Готовые шаблоны жалоб</span>
+            <span>🤝 Помощь гражданам</span>
+            <span>🌿 Правовое просвещение</span>
+            <span>⚖️ Защита экологических прав</span>
+            <span>📄 Готовые шаблоны жалоб</span>
+            <span>🤝 Помощь гражданам</span>
+        </div>
+    </div>
+
     <header>
         <div class="logo">🌿 Зеленое <span>Право</span></div>
         <nav>
             <a href="#about">О проекте</a>
+            <a href="#roadmap">Планы</a>
             <a href="#templates">Шаблоны</a>
             <a href="#contact">Заявка</a>
         </nav>
@@ -119,7 +163,6 @@
         </div>
     </section>
 
-    <!-- Блок статистики (показывает масштаб проблемы) -->
     <section class="stats-section fade-in">
         <div class="stat-item">
             <span class="stat-number">42</span>
@@ -135,7 +178,6 @@
         </div>
     </section>
 
-    <!-- О проекте и Проблема -->
     <section id="about">
         <h2 class="section-title fade-in">О проекте</h2>
         <p class="section-subtitle fade-in">Мы решаем проблему правового нигилизма в сфере экологии, делая защиту природы доступной для каждого.</p>
@@ -156,7 +198,6 @@
         </div>
     </section>
 
-    <!-- Почему это полезно (Польза) -->
     <section class="useful-bg">
         <h2 class="section-title fade-in">Почему это важно?</h2>
         <p class="section-subtitle fade-in">Ежедневно миллионы людей страдают от незаконных свалок, вырубок и грязного воздуха.</p>
@@ -177,7 +218,33 @@
         </div>
     </section>
 
-    <!-- Шаблоны (Одна кнопка, как ты просила) -->
+    <!-- Дорожная карта -->
+    <section id="roadmap" class="roadmap-section">
+        <h2 class="section-title fade-in">Дорожная карта проекта</h2>
+        <p class="section-subtitle fade-in">Наши планы по развитию экосистемы «Зеленое Право»</p>
+        
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-date">Этап 1: Запуск</div>
+                <div class="timeline-content">
+                    <p>Создание базы знаний и сборника шаблонов. Запуск веб-платформы и Telegram-канала для просвещения граждан.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-date">Этап 2: Аналитика</div>
+                <div class="timeline-content">
+                    <p>Сбор обратной связи от пользователей. Анализ самых частых экологических нарушений для формирования законодательных инициатив.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-date">Этап 3: Масштабирование</div>
+                <div class="timeline-content">
+                    <p>Внедрение интерактивной карты нарушений. Привлечение юристов-волонтеров для бесплатных консультаций на платформе.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="templates" class="templates-bg">
         <h2 class="section-title fade-in">Шаблоны документов</h2>
         <p class="section-subtitle fade-in">Скачайте готовый справочник и бланки жалоб</p>
@@ -191,14 +258,13 @@
         </div>
     </section>
 
-    <!-- Форма -->
     <section id="contact">
         <h2 class="section-title fade-in">Оставить заявку</h2>
         <p class="section-subtitle fade-in">Опишите вашу ситуацию, и мы постараемся помочь или подскажем, куда обратиться</p>
         
         <div class="contact-container fade-in">
             <form id="consultForm" action="https://api.web3forms.com/submit" method="POST">
-                <input type="hidden" name="access_key" value="68bb1fd6-9e89-4181-9026-8df5898701fc">
+                <input type="hidden" name="access_key" value="a151bc18-a289-4f99-87e4-e12827d7410e">
                 <input type="hidden" name="subject" value="Новая заявка с сайта Зеленое Право">
                 <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
 
@@ -230,6 +296,9 @@
         <p style="margin-top: 10px; font-size: 0.8rem;">Конкурс «18 до 18»</p>
     </footer>
 
+    <!-- Кнопка наверх -->
+    <div class="scroll-top" id="scrollTop">↑</div>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // Анимация появления
@@ -239,6 +308,19 @@
                 });
             }, { threshold: 0.1 });
             document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+            // Кнопка наверх
+            const scrollTop = document.getElementById('scrollTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 500) {
+                    scrollTop.classList.add('active');
+                } else {
+                    scrollTop.classList.remove('active');
+                }
+            });
+            scrollTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
 
             // Отправка формы
             const form = document.getElementById('consultForm');
