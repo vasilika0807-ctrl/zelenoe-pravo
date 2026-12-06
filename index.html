@@ -24,6 +24,7 @@
         .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
         .fade-in.visible { opacity: 1; transform: translateY(0); }
 
+        /* --- Шапка --- */
         header { position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.05); }
         .logo { font-size: 24px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 10px; }
         .logo span { color: var(--primary-light); }
@@ -31,38 +32,49 @@
         nav a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 15px; transition: color 0.3s; }
         nav a:hover { color: var(--primary); }
 
+        /* --- Главный экран --- */
         .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 60px; background: linear-gradient(135deg, #e8f5e9 0%, #f8fbf8 100%); }
         .hero h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.1; color: var(--primary); margin-bottom: 20px; letter-spacing: -1px; }
         .hero p { font-size: 1.3rem; color: var(--text-light); margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; }
         .btn-primary { display: inline-block; padding: 18px 45px; background-color: var(--primary); color: var(--white); text-decoration: none; border-radius: 50px; font-weight: 600; font-size: 1.1rem; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(27, 94, 32, 0.2); }
         .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(27, 94, 32, 0.3); background-color: #144818; }
 
-        .stats-section { background-color: var(--primary); color: white; padding: 60px 5%; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px; }
-        .stat-item { text-align: center; }
-        .stat-number { font-size: 3.5rem; font-weight: 800; color: var(--accent); display: block; margin-bottom: 10px; }
-        .stat-text { font-size: 1rem; opacity: 0.9; text-transform: uppercase; }
+        /* --- Статистика --- */
+        .stats-section { background-color: var(--primary); color: white; padding: 60px 5%; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px; text-align: center; }
+        .stat-item { flex: 1; min-width: 200px; }
+        .stat-number { font-size: 3.5rem; font-weight: 800; color: var(--accent); display: block; margin-bottom: 10px; line-height: 1; }
+        .stat-text { font-size: 1rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 1px; }
 
+        /* --- Секции --- */
         section { padding: 100px 5%; }
         .section-title { text-align: center; font-size: 2.5rem; font-weight: 800; margin-bottom: 20px; color: var(--primary); }
-        .section-subtitle { text-align: center; color: var(--text-light); margin-bottom: 60px; font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .section-subtitle { text-align: center; color: var(--text-light); margin-bottom: 60px; font-size: 1.1rem; max-width: 700px; margin-left: auto; margin-right: auto; }
 
+        /* --- О проекте / Проблема --- */
         .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
         .about-card { background: var(--white); padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.03); border-top: 4px solid transparent; transition: 0.3s; }
         .about-card:hover { transform: translateY(-10px); border-top-color: var(--primary-light); }
         .about-card h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--primary); }
         .about-card p { color: var(--text-light); }
 
+        /* --- Почему это полезно --- */
+        .useful-bg { background-color: #e8f5e9; }
+        .useful-container { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
+        .useful-item { background: white; padding: 30px; border-radius: 15px; width: 350px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); border-left: 5px solid var(--primary); }
+        .useful-item h4 { font-size: 1.3rem; color: var(--primary); margin-bottom: 10px; }
+        .useful-item p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* --- Шаблоны (Одна карточка) --- */
         .templates-bg { background-color: #f1f8e9; }
         .cards-container { display: flex; justify-content: center; max-width: 1200px; margin: 0 auto; }
-        
-        .card { background: var(--white); padding: 50px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.05); width: 100%; max-width: 600px; text-align: center; border-top: 5px solid var(--primary); transition: 0.3s; }
+        .card { background: var(--white); padding: 50px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.05); width: 100%; max-width: 800px; text-align: center; border-top: 5px solid var(--primary); transition: 0.3s; }
         .card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
-        .card h3 { font-size: 1.8rem; color: var(--primary); margin-bottom: 15px; }
-        .card p { color: var(--text-light); margin-bottom: 30px; font-size: 1.1rem; }
-        
-        .btn-download { display: inline-block; padding: 18px 40px; background-color: var(--primary); color: white; text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 1.2rem; transition: background 0.3s; }
+        .card h3 { font-size: 2rem; color: var(--primary); margin-bottom: 20px; }
+        .card p { color: var(--text-light); margin-bottom: 30px; font-size: 1.1rem; line-height: 1.8; }
+        .btn-download { display: inline-block; padding: 20px 50px; background-color: var(--primary); color: white; text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 1.3rem; transition: background 0.3s; }
         .btn-download:hover { background-color: #144818; }
 
+        /* --- Форма --- */
         .contact-container { max-width: 700px; margin: 0 auto; background: var(--white); padding: 60px; border-radius: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
         #consultForm { display: flex; flex-direction: column; gap: 20px; }
         .form-group { display: flex; flex-direction: column; gap: 8px; }
@@ -74,9 +86,11 @@
         .btn-submit:disabled { background-color: #a5d6a7; cursor: not-allowed; }
         #successMessage { display: none; text-align: center; padding: 30px; background-color: #e8f5e9; color: var(--primary); border-radius: 12px; font-weight: 700; border: 2px solid #a5d6a7; font-size: 1.2rem; }
 
+        /* --- Подвал --- */
         footer { text-align: center; padding: 60px 20px; background-color: var(--primary); color: rgba(255,255,255,0.7); }
         footer strong { color: white; font-size: 1.2rem; display: block; margin-bottom: 10px; }
 
+        /* --- Адаптивность --- */
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.5rem; }
             nav { display: none; }
@@ -105,57 +119,82 @@
         </div>
     </section>
 
+    <!-- Блок статистики (показывает масштаб проблемы) -->
     <section class="stats-section fade-in">
         <div class="stat-item">
             <span class="stat-number">42</span>
-            <span class="stat-text">Статья Конституции</span>
+            <span class="stat-text">Статья Конституции РФ</span>
         </div>
         <div class="stat-item">
             <span class="stat-number">100+</span>
-            <span class="stat-text">Нарушений в год</span>
+            <span class="stat-text">Тысяч нарушений в год</span>
         </div>
         <div class="stat-item">
-            <span class="stat-number">1</span>
-            <span class="stat-text">Платформа для всех</span>
+            <span class="stat-number">0</span>
+            <span class="stat-text">Специализированных эко-платформ</span>
         </div>
     </section>
 
+    <!-- О проекте и Проблема -->
     <section id="about">
         <h2 class="section-title fade-in">О проекте</h2>
         <p class="section-subtitle fade-in">Мы решаем проблему правового нигилизма в сфере экологии, делая защиту природы доступной для каждого.</p>
         
         <div class="about-grid">
             <div class="about-card fade-in">
-                <h3>🎯 Наша миссия</h3>
-                <p>Создание общественно-правовой модели, направленной на повышение экологической культуры и правовой грамотности граждан.</p>
-            </div>
-            <div class="about-card fade-in">
                 <h3>⚖️ Проблема</h3>
-                <p>Рост числа нарушений на фоне низкой эффективности механизмов защиты и правовой неграмотности населения.</p>
+                <p>Рост числа экологических нарушений на фоне низкой эффективности существующих механизмов защиты. Граждане не знают, как отстоять свои права, а юридическая помощь стоит дорого.</p>
             </div>
             <div class="about-card fade-in">
-                <h3>💡 Решение</h3>
-                <p>Специализированный веб-портал, объединяющий правовое просвещение и практические инструменты для самозащиты.</p>
+                <h3>💡 Наше решение</h3>
+                <p>Специализированный веб-портал, объединяющий правовое просвещение, практические инструменты для самозащиты (шаблоны) и экспертный анализ законодательства.</p>
+            </div>
+            <div class="about-card fade-in">
+                <h3>🎯 Наша миссия</h3>
+                <p>Создание общественно-правовой модели, направленной на системное повышение экологической культуры и правовой грамотности граждан. Вместе мы сможем повлиять на будущее.</p>
             </div>
         </div>
     </section>
 
+    <!-- Почему это полезно (Польза) -->
+    <section class="useful-bg">
+        <h2 class="section-title fade-in">Почему это важно?</h2>
+        <p class="section-subtitle fade-in">Ежедневно миллионы людей страдают от незаконных свалок, вырубок и грязного воздуха.</p>
+        
+        <div class="useful-container">
+            <div class="useful-item fade-in">
+                <h4>🏥 Здоровье людей</h4>
+                <p>Загрязнение окружающей среды напрямую влияет на здоровье: вызывает аллергии, астму и другие болезни. Защита природы — это защита нас самих.</p>
+            </div>
+            <div class="useful-item fade-in">
+                <h4>🏡 Ваш двор и город</h4>
+                <p>Незаконная свалка под окнами или вырубка деревьев в парке — это прямое нарушение ваших прав. Мы даем инструменты, чтобы это остановить.</p>
+            </div>
+            <div class="useful-item fade-in">
+                <h4>💼 Доступность юристов</h4>
+                <p>Хороший эко-юрист стоит от 5000 рублей за консультацию. Наша база шаблонов позволяет составить грамотную жалобу бесплатно и самостоятельно.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Шаблоны (Одна кнопка, как ты просила) -->
     <section id="templates" class="templates-bg">
         <h2 class="section-title fade-in">Шаблоны документов</h2>
-        <p class="section-subtitle fade-in">Скачайте готовые бланки жалоб и справочник по статьям</p>
+        <p class="section-subtitle fade-in">Скачайте готовый справочник и бланки жалоб</p>
         
         <div class="cards-container">
             <div class="card fade-in">
                 <h3>📄 Скачать шаблоны</h3>
-                <p>В документе собраны краткие описания статей Конституции (ст. 42, 58, 41) и готовые бланки жалоб для обращения в Росприроднадзор и прокуратуру.</p>
+                <p>В этом документе собраны краткие описания статей Конституции (ст. 42, 58, 41) для защиты ваших прав, а также готовые бланки жалоб для обращения в Росприроднадзор и прокуратуру. Скачайте, заполните и отправьте.</p>
                 <a href="https://docs.google.com/document/d/1-WhgRsQMJEsbncOIvgRzGyZIeb74K2VlBc70TdpTYFQ/edit?usp=drivesdk" target="_blank" class="btn-download">Скачать шаблоны</a>
             </div>
         </div>
     </section>
 
+    <!-- Форма -->
     <section id="contact">
         <h2 class="section-title fade-in">Оставить заявку</h2>
-        <p class="section-subtitle fade-in">Опишите вашу ситуацию, и мы постараемся помочь</p>
+        <p class="section-subtitle fade-in">Опишите вашу ситуацию, и мы постараемся помочь или подскажем, куда обратиться</p>
         
         <div class="contact-container fade-in">
             <form id="consultForm" action="https://api.web3forms.com/submit" method="POST">
@@ -173,14 +212,14 @@
                 </div>
                 <div class="form-group">
                     <label for="message">Описание проблемы</label>
-                    <textarea id="message" name="Сообщение" rows="5" placeholder="Опишите, какой закон нарушен..." required></textarea>
+                    <textarea id="message" name="Сообщение" rows="5" placeholder="Опишите, какой закон нарушен, где и когда..." required></textarea>
                 </div>
                 
                 <button type="submit" class="btn-submit" id="submitBtn">Отправить заявку</button>
             </form>
 
             <div id="successMessage">
-                ✅ Спасибо! Ваша заявка отправлена.
+                ✅ Спасибо! Ваша заявка отправлена. Мы ответим вам на почту.
             </div>
         </div>
     </section>
@@ -188,10 +227,12 @@
     <footer>
         <strong>Зеленое Право</strong>
         <p>&copy; 2026 Проект «Зеленое Право». Автор: Давыдова Василиса.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">Конкурс «18 до 18»</p>
     </footer>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Анимация появления
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) entry.target.classList.add('visible');
@@ -199,6 +240,7 @@
             }, { threshold: 0.1 });
             document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
+            // Отправка формы
             const form = document.getElementById('consultForm');
             const successMessage = document.getElementById('successMessage');
             const submitBtn = document.getElementById('submitBtn');
